@@ -1,12 +1,19 @@
 import requests
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+print("KEY FOUND:", bool(OPENROUTER_API_KEY))
+print("KEY PREFIX:", OPENROUTER_API_KEY[:8] if OPENROUTER_API_KEY else None)
+print("KEY LENGTH:", len(OPENROUTER_API_KEY) if OPENROUTER_API_KEY else 0)
 def ask_llm(question, context):
 
     url = "https://openrouter.ai/api/v1/chat/completions"
 
     headers = {
-        "Authorization": "Bearer OPENROUTER_API_KEY_REMOVED",
+        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
         "Content-Type": "application/json"
     }
 

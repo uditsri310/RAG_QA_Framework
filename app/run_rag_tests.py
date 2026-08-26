@@ -15,6 +15,12 @@ from ragas.metrics import (
 
 from langchain_openai import ChatOpenAI
 from langchain_huggingface import HuggingFaceEmbeddings
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 
 
@@ -80,7 +86,7 @@ metrics = [
 
 evaluator_llm = ChatOpenAI(
     model="deepseek/deepseek-chat",
-    api_key="OPENROUTER_API_KEY_REMOVED",
+    api_key=OPENROUTER_API_KEY,
     base_url="https://openrouter.ai/api/v1"
 )
 
