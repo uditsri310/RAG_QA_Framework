@@ -1,0 +1,6 @@
+[
+    {
+        "user_input": "What is RAG?",
+        "reference": "RAG stands for Retrieval Augmented Generation. It combines information retrieval with a language model to generate answers using retrieved information."
+    }
+]
